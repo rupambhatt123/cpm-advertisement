@@ -246,7 +246,7 @@
                 "line": "Ride with the city"
               },
               {
-                "image": "rick3",
+                "image": "backwrap.webp",
                 "tag": "Auto Rickshaw",
                 "line": "Every lane, every gali"
               },
@@ -348,7 +348,7 @@
                 "alt": "Metro commuters"
               },
               {
-                "image": "rick3",
+                "image": "backwrap",
                 "alt": "Auto rickshaw"
               }
             ],
@@ -728,7 +728,7 @@
                 "id": "unipole",
                 "title": "Unipole Advertising",
                 "category": "outdoor",
-                "image": "svc_unipole",
+                "image": "unipole",
                 "text": "Tall single-pole structures that tower over traffic on highways and flyovers.",
                 "tags": [
                   "Highway",
@@ -836,7 +836,7 @@
               },
               {
                 "id": "event",
-                "title": "Event Advertising",
+                "title": "Unipole Advertising",
                 "category": "branding",
                 "image": "svc_event",
                 "text": "Gates, banners, stages and on-ground visibility for launches and shows.",
@@ -849,7 +849,7 @@
                 "id": "indoor",
                 "title": "Indoor Advertising",
                 "category": "reach",
-                "image": "metro3",
+                "image": "indoor",
                 "text": "Malls, offices, societies and lifts: ads inside the places people spend time.",
                 "tags": [
                   "Malls",
@@ -911,16 +911,16 @@
                 "title": "Flyover Hoarding Cluster",
                 "type": "Outdoor",
                 "place": "Delhi NCR",
-                "local": "flyover-hoardings.webp",
-                "image": "bb3",
+                "local": "flyover.webp",
+                "image": "flyover",
                 "size": "tall"
               },
               {
                 "title": "Auto Rickshaw Back Wrap",
                 "type": "Transit",
                 "place": "Local lanes",
-                "local": "auto-wrap.webp",
-                "image": "rick3",
+                "local": "backwrap.webp",
+                "image": "backwrap",
                 "size": "normal"
               },
               {
@@ -932,7 +932,7 @@
                 "size": "wide"
               },
               {
-                "title": "Expo Stall Branding",
+                "title": "Mall Stall Branding",
                 "type": "Branding",
                 "place": "Exhibition hall",
                 "local": "event-stall.webp",
@@ -943,16 +943,16 @@
                 "title": "Highway Billboard",
                 "type": "Outdoor",
                 "place": "Highway entry",
-                "local": "highway-billboard.webp",
-                "image": "bb4",
+                "local": "highway.jpeg",
+                "image": "highway",
                 "size": "normal"
               },
               {
                 "title": "Pole Kiosk Avenue",
                 "type": "Outdoor",
                 "place": "Metro corridor",
-                "local": "pole-kiosks.webp",
-                "image": "metro2",
+                "local": "polekiosk.webp",
+                "image": "pole",
                 "size": "wide"
               },
               {
@@ -1042,26 +1042,32 @@
       "street": "1711358876889-ed28e5594e2f",
       "metro1": "1612421277476-0806cc06e15a",
       "metro2": "/photos/hwr2.webp",
+      "flyover": "/photos/flyover.webp",
       "metro3": "1763014456088-5bbbb1f5cbc1",
+      "indoor": "/photos/indoor.webp",
       "bus1": "1748343879988-93e7f2eeef03",
       "bus2": "1577701517740-ad4aa1fc1000",
       "bus3": "1711009189869-24e24b25daf2",
+      "pole": "/photos/polekiosk.jpeg",
       "neon1": "1762868821182-b8ef39a33a49",
       "neon2": "1762868821291-a35f70755267",
       "neon3": "1642118912443-b7fe9096d7b7",
+      "highway": "/photos/highway.jpeg",
       "night": "/photos/portfolio1.webp",
       "car": "1640558817252-f6139cbd2853",
       "svc_hoarding": "/photos/hoarding-contact-site.webp",
+      "backwrap": "/photos/backwrap.webp",
       "svc_billboard": "/photos/arihant-billboard.webp",
       "svc_unipole": "/photos/unipole-led.webp",
-      "svc_signage_board": "/photos/signage-board.webp",
+      "svc_signage_board": "/photos/signage.jpeg",
       "svc_outdoor": "/photos/outdoor-flyover.webp",
       "svc_bus": "/photos/bus-wrap.webp",
       "svc_metro": "/photos/metro-pillars.webp",
-      "svc_auto_rickshaw": "/photos/auto-rickshaw.webp",
+     
       "svc_shop_branding": "/photos/shop-branding.webp",
       "svc_event_stall": "/photos/event-stall.webp",
       "svc_event": "/photos/event-campaign.webp",
+      "unipole": "/photos/unipole.jpeg",
       "svc_pan_india": "/photos/pan-india.webp"
     }
   }
