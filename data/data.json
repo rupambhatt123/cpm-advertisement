@@ -1027,6 +1027,20 @@
     "footer": {
       "blurb": "Outdoor and transit advertising agency in Indirapuram, Ghaziabad. Since 2018."
     },
+    "brandLogos": {
+      "eyebrow": "TRUSTED BY BRANDS ACROSS INDIA",
+      "items": [
+        { "name": "Brand 1", "logo": "/photos/brand1.jpeg" },
+        { "name": "Brand 2", "logo": "/photos/brand2.jpeg" },
+        { "name": "Brand 3", "logo": "/photos/brand3.jpeg" },
+        { "name": "Brand 4", "logo": "/photos/brand4.jpeg" },
+        { "name": "Brand 5", "logo": "/photos/brand5.jpeg" },
+        { "name": "Brand 6", "logo": "/photos/brand6.jpeg" },
+        { "name": "Brand 7", "logo": "/photos/brand7.jpeg" },
+        { "name": "Brand 8", "logo": "/photos/brand8.jpeg" },
+        { "name": "Brand 9", "logo": "/photos/brand9.jpeg" }
+      ]
+    },
     "images": {
       "bb1": "/photos/hwr1.webp",
       "bb2": "/photos/hwr2.webp",
@@ -1064,7 +1078,6 @@
       "svc_outdoor": "/photos/outdoor-flyover.webp",
       "svc_bus": "/photos/bus-wrap.webp",
       "svc_metro": "/photos/metro-pillars.webp",
-     
       "svc_shop_branding": "/photos/shop-branding.webp",
       "svc_event_stall": "/photos/event-stall.webp",
       "svc_event": "/photos/event-campaign.webp",
@@ -1073,3 +1086,4 @@
     }
   }
 }
+

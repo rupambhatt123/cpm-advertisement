@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { DARK_ZONE, NAV, SITE, getVariant } from "@/data/data";
+import rawData from "@/data/data.json";
 
 type SocialLink = { label: string; href: string; path: string };
 
@@ -25,61 +28,112 @@ const ContactIcon = ({ kind }: { kind: "pin" | "phone" | "mail" }) => (
 
 export function Footer({ variant = "default" }: { variant?: string }) {
   const footer = getVariant("footer", variant);
+  const brandLogos = (rawData as {
+    components?: {
+      brandLogos?: {
+        eyebrow?: string;
+        items?: { name: string; logo: string }[];
+      };
+    };
+  })?.components?.brandLogos;
+  const logos = brandLogos?.items ?? [];
+
   return (
-    <footer className={`${DARK_ZONE} relative overflow-hidden border-t border-(--color-white)/10 bg-gradient-to-b from-(--color-ink) to-(--color-navy)`}>
-      <div className="bg-[repeating-linear-gradient(-45deg,#f2a900_0_14px,#111_14px_28px)] h-2 w-full" />
-      <div className="bg-[linear-gradient(rgba(23,71,214,.1)_1px,transparent_1px),linear-gradient(90deg,rgba(23,71,214,.1)_1px,transparent_1px)] bg-[size:56px_56px] absolute inset-0 opacity-40" />
+    <>
+      {logos.length > 0 && (
+        <section className={`${DARK_ZONE} relative overflow-hidden border-t border-(--color-white)/10 bg-(--color-ink) py-8`}>
+          {brandLogos?.eyebrow && (
+            <p className="mb-6 px-4 text-center font-(family-name:--font-display) text-sm font-bold uppercase tracking-[0.2em] text-(--color-amber)">
+              {brandLogos.eyebrow}
+            </p>
+          )}
+          <div className="group relative flex w-full overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-(--color-ink) to-transparent sm:w-20" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-(--color-ink) to-transparent sm:w-20" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <div className="grid gap-10 pb-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.4fr] lg:gap-14">
-          <div>
-            <div className="relative h-16 w-[100px]">
-              <Image src="/images/logo.webp" alt={SITE.name} fill sizes="120px" className="object-contain object-left" />
+            <div className="flex w-max animate-[brandMarquee_55s_linear_infinite] items-center gap-6 pr-6 group-hover:[animation-play-state:paused] sm:gap-8 sm:pr-8">
+              {[...logos, ...logos].map((brand, idx) => (
+                <div
+                  key={`${brand.name}-${idx}`}
+                  className="flex h-24 w-44 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2.5 shadow-sm transition-transform duration-300 hover:scale-[1.03] sm:h-28 sm:w-52 sm:p-3"
+                >
+                  <img
+                    src={brand.logo}
+                    alt={brand.name}
+                    className="h-full w-full scale-105 object-contain mix-blend-multiply sm:scale-110"
+                  />
+                </div>
+              ))}
             </div>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-(--color-silver)/70">{footer.blurb}</p>
-            <ul className="mt-5 flex gap-2.5" aria-label="Social media">
-              {SOCIALS.map((s) => (
-                <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-10 place-items-center rounded-full border-2 border-(--color-char) bg-(--color-amber) text-(--color-char) shadow-[3px_3px_0_#15130f] transition hover:-translate-y-0.5 hover:bg-(--color-flame)">
-                    <svg viewBox="0 0 24 24" className="size-[18px] fill-current" aria-hidden="true"><path d={s.path} /></svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
+          <style jsx>{`
+            @keyframes brandMarquee {
+              0% {
+                transform: translateX(0%);
+              }
+              100% {
+                transform: translateX(-50%);
+              }
+            }
+          `}</style>
+        </section>
+      )}
 
-          <div>
-            <h3 className="font-(family-name:--font-display) text-xl font-bold uppercase tracking-wide text-(--color-amber)">Pages</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-(--color-silver)/80">
-              {NAV.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="group inline-flex items-center gap-2 transition-colors hover:text-(--color-amber)">
-                    <span className="h-0.5 w-3 bg-(--color-flame) transition-all group-hover:w-5" />{l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <footer className={`${DARK_ZONE} relative overflow-hidden border-t border-(--color-white)/10 bg-gradient-to-b from-(--color-ink) to-(--color-navy)`}>
+        <div className="bg-[repeating-linear-gradient(-45deg,#f2a900_0_14px,#111_14px_28px)] h-2 w-full" />
+        <div className="bg-[linear-gradient(rgba(23,71,214,.1)_1px,transparent_1px),linear-gradient(90deg,rgba(23,71,214,.1)_1px,transparent_1px)] bg-[size:56px_56px] absolute inset-0 opacity-40" />
 
-          <div>
-            <h3 className="font-(family-name:--font-display) text-xl font-bold uppercase tracking-wide text-(--color-amber)">Reach us</h3>
-            <ul className="mt-4 space-y-4 text-sm text-(--color-silver)/80">
-              <li className="flex gap-3"><ContactIcon kind="pin" /><span>{SITE.address}</span></li>
-              <li className="flex gap-3"><ContactIcon kind="phone" /><a href={`tel:+${SITE.phoneIntl}`} className="self-center transition-colors hover:text-(--color-amber)">{SITE.phone}</a></li>
-              <li className="flex gap-3"><ContactIcon kind="mail" /><a href={`mailto:${SITE.email}`} className="self-center break-all hover:text-(--color-amber)">{SITE.email}</a></li>
-            </ul>
+        <div className="relative mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+          <div className="grid gap-10 pb-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.4fr] lg:gap-14">
+            <div>
+              <div className="relative h-16 w-[100px]">
+                <Image src="/images/logo.webp" alt={SITE.name} fill sizes="120px" className="object-contain object-left" />
+              </div>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-(--color-silver)/70">{footer.blurb}</p>
+              <ul className="mt-5 flex gap-2.5" aria-label="Social media">
+                {SOCIALS.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-10 place-items-center rounded-full border-2 border-(--color-char) bg-(--color-amber) text-(--color-char) shadow-[3px_3px_0_#15130f] transition hover:-translate-y-0.5 hover:bg-(--color-flame)">
+                      <svg viewBox="0 0 24 24" className="size-[18px] fill-current" aria-hidden="true"><path d={s.path} /></svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-(family-name:--font-display) text-xl font-bold uppercase tracking-wide text-(--color-amber)">Pages</h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-(--color-silver)/80">
+                {NAV.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="group inline-flex items-center gap-2 transition-colors hover:text-(--color-amber)">
+                      <span className="h-0.5 w-3 bg-(--color-flame) transition-all group-hover:w-5" />{l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-(family-name:--font-display) text-xl font-bold uppercase tracking-wide text-(--color-amber)">Reach us</h3>
+              <ul className="mt-4 space-y-4 text-sm text-(--color-silver)/80">
+                <li className="flex gap-3"><ContactIcon kind="pin" /><span>{SITE.address}</span></li>
+                <li className="flex gap-3"><ContactIcon kind="phone" /><a href={`tel:+${SITE.phoneIntl}`} className="self-center transition-colors hover:text-(--color-amber)">{SITE.phone}</a></li>
+                <li className="flex gap-3"><ContactIcon kind="mail" /><a href={`mailto:${SITE.email}`} className="self-center break-all hover:text-(--color-amber)">{SITE.email}</a></li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="relative border-t border-(--color-white)/10 px-4 py-3 text-center text-xs text-(--color-silver)/60">
-        <p>
-          Copyright © {new Date().getFullYear()} {SITE.name}. All rights reserved.
-          <span className="mx-2 text-(--color-silver)/30">|</span>
-          Powered by{" "}
-          <a href="https://lestow.com" target="_blank" rel="noopener noreferrer" className="font-bold text-(--color-amber) transition-colors hover:text-(--color-white)">Lestow</a>
-        </p>
-      </div>
-    </footer>
+        <div className="relative border-t border-(--color-white)/10 px-4 py-3 text-center text-xs text-(--color-silver)/60">
+          <p>
+            Copyright © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            <span className="mx-2 text-(--color-silver)/30">|</span>
+            Powered by{" "}
+            <a href="https://lestow.com" target="_blank" rel="noopener noreferrer" className="font-bold text-(--color-amber) transition-colors hover:text-(--color-white)">Lestow</a>
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }
